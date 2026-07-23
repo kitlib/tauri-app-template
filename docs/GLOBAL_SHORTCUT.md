@@ -56,7 +56,7 @@ Add to `src-tauri/capabilities/default.json`:
 ### 4. Install Frontend Package
 
 ```bash
-pnpm add @tauri-apps/plugin-global-shortcut
+bun add @tauri-apps/plugin-global-shortcut
 ```
 
 ## Implementation

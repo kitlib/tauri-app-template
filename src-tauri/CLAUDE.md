@@ -13,8 +13,8 @@ System-level calls, native features, and cross-platform desktop app wrapper. Bui
 - **Build Config**: `Cargo.toml`
 
 ```bash
-pnpm tauri dev   # Development build
-pnpm tauri build # Production build
+bun run tauri dev   # Development build
+bun run tauri build # Production build
 ```
 
 ## Commands
@@ -75,9 +75,9 @@ pub fn run() {
   "version": "0.1.0",
   "identifier": "com.template.tauri-app",
   "build": {
-    "beforeDevCommand": "pnpm dev",
+    "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "pnpm build",
+    "beforeBuildCommand": "bun run build",
     "frontendDist": "../dist"
   }
 }

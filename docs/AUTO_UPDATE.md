@@ -22,7 +22,7 @@ https://github.com/<owner>/<repo>/releases/latest/download/latest.json
 Run the following command to generate a key pair:
 
 ```bash
-pnpm tauri signer generate -w ~/.tauri/myapp.key
+bunx tauri signer generate -w ~/.tauri/myapp.key
 ```
 
 This will output:
@@ -54,7 +54,7 @@ Use the release script as the single release entrypoint instead of editing only 
 Run:
 
 ```bash
-pnpm release:version
+bun run release:version
 ```
 
 The script performs release preflight checks before it makes changes:

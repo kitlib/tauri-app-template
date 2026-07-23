@@ -56,7 +56,7 @@ pub fn run() {
 ### 4. 安装前端依赖
 
 ```bash
-pnpm add @tauri-apps/plugin-global-shortcut
+bun add @tauri-apps/plugin-global-shortcut
 ```
 
 ## 实现方式

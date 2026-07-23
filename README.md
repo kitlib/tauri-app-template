@@ -44,36 +44,35 @@ A modern desktop application template built with Tauri v2 + React 19 + TypeScrip
 
 ### Prerequisites
 
-- Node.js >= 18
-- pnpm >= 9
+- Bun >= 1.1
 - Rust >= 1.70
 
 ### Install Dependencies
 
 ```bash
-pnpm install
+bun install
 ```
 
 ### Development Mode
 
 ```bash
-pnpm tauri dev
+bun run tauri dev
 ```
 
 ### Build for Production
 
 ```bash
-pnpm tauri build
+bun run tauri build
 ```
 
 ### Version Management
 
-`pnpm release:version` is the release entrypoint.
+`bun run release:version` is the release entrypoint.
 
 ```bash
-pnpm release:version
-pnpm release:version --lang zh
-pnpm release:version --lang en
+bun run release:version
+bun run release:version --lang zh
+bun run release:version --lang en
 ```
 
 It interactively handles the release preflight and version bump flow:
@@ -88,22 +87,22 @@ It interactively handles the release preflight and version bump flow:
 ## Adding shadcn/ui Components
 
 ```bash
-pnpm dlx shadcn@latest add <component-name>
+bunx --bun shadcn@latest add <component-name>
 ```
 
 Examples:
 
 ```bash
-pnpm dlx shadcn@latest add button
-pnpm dlx shadcn@latest add input
-pnpm dlx shadcn@latest add dialog
+bunx --bun shadcn@latest add button
+bunx --bun shadcn@latest add input
+bunx --bun shadcn@latest add dialog
 ```
 
 ## Code Formatting
 
 ```bash
-pnpm format        # Format code
-pnpm format:check  # Check code formatting
+bun run format        # Format code
+bun run format:check  # Check code formatting
 ```
 
 ## Project Structure
@@ -140,7 +139,7 @@ This project uses GitHub Actions for automated builds and releases.
 ### Automated Release
 
 The workflow is triggered by pushing tags matching `v*` (for example `v0.1.0`).
-The recommended release path is to run `pnpm release:version`, which creates the matching `vX.Y.Z` tag for you.
+The recommended release path is to run `bun run release:version`, which creates the matching `vX.Y.Z` tag for you.
 
 **Manual tag push example:**
 ```bash
@@ -158,7 +157,7 @@ The workflow generates:
 
 To enable automatic updates, you need to:
 
-1. Generate signing keys: `pnpm tauri signer generate -w ~/.tauri/myapp.key`
+1. Generate signing keys: `bunx tauri signer generate -w ~/.tauri/myapp.key`
 2. Add GitHub secrets: `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
 
 **Note:** The public key and update endpoint placeholders in `src-tauri/tauri.conf.json` are replaced by GitHub Actions during the release build. Auto update depends on the published GitHub Release exposing `latest.json` from the latest release assets.

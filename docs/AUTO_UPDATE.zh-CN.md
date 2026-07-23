@@ -22,7 +22,7 @@ https://github.com/<owner>/<repo>/releases/latest/download/latest.json
 运行以下命令生成密钥对：
 
 ```bash
-pnpm tauri signer generate -w ~/.tauri/myapp.key
+bunx tauri signer generate -w ~/.tauri/myapp.key
 ```
 
 该命令会输出：
@@ -54,7 +54,7 @@ pnpm tauri signer generate -w ~/.tauri/myapp.key
 运行：
 
 ```bash
-pnpm release:version
+bun run release:version
 ```
 
 脚本在真正修改文件前会执行发布前检查：

@@ -15,8 +15,8 @@ UI rendering, interaction, and styling. Built with React 19 + TypeScript + Tailw
 - **Dev Port**: 1420
 
 ```bash
-pnpm dev        # Frontend dev server only
-pnpm tauri dev  # Full Tauri app development
+bun run dev        # Frontend dev server only
+bun run tauri dev  # Full Tauri app development
 ```
 
 ## Key Dependencies
@@ -89,8 +89,8 @@ const result = await invoke("greet", { name: "World" });
 ## Code Quality
 
 ```bash
-pnpm format        # Format code
-pnpm format:check  # Check formatting
+bun run format        # Format code
+bun run format:check  # Check formatting
 ```
 
 ## Common Tasks
@@ -98,9 +98,9 @@ pnpm format:check  # Check formatting
 ### Add shadcn/ui Components
 
 ```bash
-pnpm dlx shadcn@latest add button
-pnpm dlx shadcn@latest add input
-pnpm dlx shadcn@latest add dialog
+bunx --bun shadcn@latest add button
+bunx --bun shadcn@latest add input
+bunx --bun shadcn@latest add dialog
 ```
 
 ### Add Routing

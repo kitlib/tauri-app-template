@@ -8,7 +8,7 @@ Modern desktop application template built with Tauri v2 + React 19 + TypeScript 
 
 - **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui
 - **Backend**: Tauri v2 (Rust)
-- **Build**: pnpm + Vite + Cargo
+- **Build**: Bun + Vite + Cargo
 
 ## Module Index
 
@@ -22,17 +22,16 @@ Modern desktop application template built with Tauri v2 + React 19 + TypeScript 
 
 ### Prerequisites
 
-- Node.js >= 18
-- pnpm >= 9
+- Bun >= 1.1
 - Rust >= 1.70
 
 ### Commands
 
 ```bash
-pnpm install        # Install dependencies
-pnpm tauri dev      # Start dev server
-pnpm tauri build    # Build for production
-pnpm format         # Format code
+bun install         # Install dependencies
+bun run tauri dev   # Start dev server
+bun run tauri build # Build for production
+bun run format      # Format code
 ```
 
 ## Coding Standards
@@ -66,7 +65,7 @@ pnpm format         # Format code
 
 ## Key Conventions
 
-1. **Add Components**: `pnpm dlx shadcn@latest add <component>`
+1. **Add Components**: `bunx --bun shadcn@latest add <component>`
 2. **Path Alias**: Use `@/` prefix, e.g., `import { Button } from "@/components/ui/button"`
 3. **Tauri Commands**: Define in `src-tauri/src/lib.rs`, call with `invoke()`
 

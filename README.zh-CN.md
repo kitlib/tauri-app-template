@@ -44,36 +44,35 @@
 
 ### 环境要求
 
-- Node.js >= 18
-- pnpm >= 9
+- Bun >= 1.1
 - Rust >= 1.70
 
 ### 安装依赖
 
 ```bash
-pnpm install
+bun install
 ```
 
 ### 开发模式
 
 ```bash
-pnpm tauri dev
+bun run tauri dev
 ```
 
 ### 构建发布
 
 ```bash
-pnpm tauri build
+bun run tauri build
 ```
 
 ### 版本管理
 
-`pnpm release:version` 是版本发布的唯一入口。
+`bun run release:version` 是版本发布的唯一入口。
 
 ```bash
-pnpm release:version
-pnpm release:version --lang zh
-pnpm release:version --lang en
+bun run release:version
+bun run release:version --lang zh
+bun run release:version --lang en
 ```
 
 它会交互式完成发布前检查和版本更新流程：
@@ -88,22 +87,22 @@ pnpm release:version --lang en
 ## 添加 shadcn/ui 组件
 
 ```bash
-pnpm dlx shadcn@latest add <component-name>
+bunx --bun shadcn@latest add <component-name>
 ```
 
 示例：
 
 ```bash
-pnpm dlx shadcn@latest add button
-pnpm dlx shadcn@latest add input
-pnpm dlx shadcn@latest add dialog
+bunx --bun shadcn@latest add button
+bunx --bun shadcn@latest add input
+bunx --bun shadcn@latest add dialog
 ```
 
 ## 代码格式化
 
 ```bash
-pnpm format        # 格式化代码
-pnpm format:check  # 检查代码格式
+bun run format        # 格式化代码
+bun run format:check  # 检查代码格式
 ```
 
 ## 项目结构
@@ -140,7 +139,7 @@ pnpm format:check  # 检查代码格式
 ### 自动化发布
 
 工作流会在推送符合 `v*` 格式的标签时触发，例如 `v0.1.0`。
-推荐通过 `pnpm release:version` 发版，它会自动创建匹配的 `vX.Y.Z` tag。
+推荐通过 `bun run release:version` 发版，它会自动创建匹配的 `vX.Y.Z` tag。
 
 **手动创建并推送标签示例：**
 ```bash
@@ -158,7 +157,7 @@ git push origin v0.1.0
 
 要启用自动更新功能，需要：
 
-1. 生成签名密钥：`pnpm tauri signer generate -w ~/.tauri/myapp.key`
+1. 生成签名密钥：`bunx tauri signer generate -w ~/.tauri/myapp.key`
 2. 添加 GitHub Secrets：`TAURI_SIGNING_PRIVATE_KEY` 和 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
 
 **注意：** `src-tauri/tauri.conf.json` 中的公钥和更新端点占位符会在发布构建期间由 GitHub Actions 自动替换。自动更新依赖已发布的 GitHub Release 对外提供最新版本的 `latest.json` 资源。
