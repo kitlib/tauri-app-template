@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getVersion } from "@tauri-apps/api/app";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { Github, RefreshCw } from "lucide-react";
+import { ExternalLink, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TitleBar } from "@/components/title-bar";
 import { WindowFrame } from "@/components/window-frame";
@@ -11,10 +11,14 @@ import { cancelDestroyWindow, destroyWindow } from "@/lib/window";
 import { useManualUpdateCheck } from "@/components/updater-dialog";
 import packageJson from "../../package.json";
 
+const normalizeVersion = (spec: string) =>
+  spec.replace(/^npm:(?:@[^/]+\/)?[^@]+@/, "").replace(/^[~^]/, "v");
+
 const techVersions = {
-  tauri: packageJson.dependencies["@tauri-apps/api"].replace(/^\^/, "v"),
-  react: packageJson.dependencies.react.replace(/^\^/, "v"),
-  typescript: packageJson.devDependencies.typescript.replace(/^~/, "v"),
+  tauri: normalizeVersion(packageJson.dependencies["@tauri-apps/api"]),
+  react: normalizeVersion(packageJson.dependencies.react),
+  // The TS 7 compiler is installed under this alias; `typescript` is the TS 6 compat package used by ESLint.
+  typescript: normalizeVersion(packageJson.devDependencies["@typescript/native"]),
 };
 
 export default function AboutPage() {
@@ -81,7 +85,7 @@ export default function AboutPage() {
         </div>
 
         <Button onClick={handleOpenGithub} className="w-full" variant="outline">
-          <Github className="mr-2 h-4 w-4" />
+          <ExternalLink className="mr-2 h-4 w-4" />
           GitHub
         </Button>
 
