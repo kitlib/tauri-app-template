@@ -11,7 +11,7 @@ UI rendering, interaction, and styling. Built with React 19 + TypeScript + Tailw
 - **Entry**: `main.tsx`
 - **Page Selector**: `main.tsx` maps pathname values to lazily loaded page components
 - **Pages**: `pages/home.tsx`, `pages/about.tsx`, `pages/settings.tsx`
-- **Build Tool**: Vite 7
+- **Build Tool**: Vite 8
 - **Dev Port**: 1420
 
 ```bash
@@ -23,15 +23,15 @@ pnpm tauri dev  # Full Tauri app development
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| react | ^19.1.0 | UI framework |
-| @tauri-apps/api | ^2 | Tauri frontend API |
-| tailwindcss | ^4.2.1 | CSS framework |
-| lucide-react | ^0.577.0 | Icon library |
-| i18next | ^24.2.2 | Internationalization core |
-| react-i18next | ^16.2.0 | React i18n integration |
-| typescript | ~5.8.3 | TypeScript compiler |
-| vite | ^7.0.4 | Build tool |
-| prettier | ^3.8.1 | Code formatter |
+| react | ^19.3.1 | UI framework |
+| @tauri-apps/api | ^2.13.0 | Tauri frontend API |
+| tailwindcss | ^4.3.5 | CSS framework |
+| lucide-react | ^1.91.0 | Icon library |
+| i18next | ^27.2.12 | Internationalization core |
+| react-i18next | ^18.0.3 | React i18n integration |
+| typescript | 7.0.2 compiler | TypeScript compiler (lint uses the TS 6.0 API via `@typescript/typescript6`) |
+| vite | ^8.4.2 | Build tool |
+| prettier | ^3.10.2 | Code formatter |
 
 ## Configuration
 

@@ -4,9 +4,9 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-[![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?logo=tauri)](https://tauri.app/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Tauri](https://img.shields.io/badge/Tauri-2.13-24C8DB?logo=tauri)](https://tauri.app/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
 A modern desktop application template built with Tauri v2 + React 19 + TypeScript + shadcn/ui.
@@ -19,7 +19,7 @@ A modern desktop application template built with Tauri v2 + React 19 + TypeScrip
 
 ## Features
 
-- ✨ **Modern Tech Stack** - Tauri v2 + React 19 + TypeScript + Vite
+- ✨ **Modern Tech Stack** - Tauri v2 + React 19 + TypeScript 7 + Vite 8
 - 🎨 **Beautiful UI Components** - Integrated shadcn/ui component library and Tailwind CSS v4
 - 🌓 **Dark Mode Support** - Built-in light/dark theme toggle
 - 🌍 **Internationalization** - i18next integration with English and Chinese support
@@ -28,25 +28,28 @@ A modern desktop application template built with Tauri v2 + React 19 + TypeScrip
 - 🔔 **System Tray Integration** - Tray icon, menu, and window show/hide support
 - ⌨️ **Global Shortcuts** - Register global shortcuts that work even when app is not focused
 - 🔄 **Automated Release & Updates** - GitHub Actions build, GitHub Release publishing, and auto-update delivery based on `vX.Y.Z` tags
-- 📦 **Ready to Use** - Pre-configured with Prettier, ESLint, and TypeScript strict mode
+- 📦 **Ready to Use** - Pre-configured with Prettier 3, ESLint 10, and TypeScript strict mode
 - 🚀 **Fast Development** - Vite HMR + Tauri hot reload
 
 ## Tech Stack
 
-- **Desktop Framework**: [Tauri v2](https://tauri.app/)
-- **Frontend Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool**: [Vite](https://vite.dev/)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Desktop Framework**: [Tauri v2](https://tauri.app/) (Rust)
+- **Frontend Framework**: [React 19](https://react.dev/) + [TypeScript 7](https://www.typescriptlang.org/)
+- **Build Tool**: [Vite 8](https://vite.dev/)
+- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Code Formatting**: [Prettier](https://prettier.io/)
+- **Internationalization**: [i18next](https://www.i18next.com/)
+- **Code Quality**: [ESLint 10](https://eslint.org/) + [Prettier 3](https://prettier.io/)
+
+> **Note on TypeScript 7:** TypeScript 7 no longer ships the JS API used by typescript-eslint. This project follows the official side-by-side setup: `@typescript/native` provides the TS 7 `tsc` used for builds, while `typescript` is aliased to `@typescript/typescript6` so ESLint keeps working until typescript-eslint supports TS 7.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js >= 18
+- Node.js >= 20.19
 - pnpm >= 9
-- Rust >= 1.70
+- Rust >= 1.92
 
 ### Install Dependencies
 
@@ -99,11 +102,13 @@ pnpm dlx shadcn@latest add input
 pnpm dlx shadcn@latest add dialog
 ```
 
-## Code Formatting
+## Code Quality
 
 ```bash
 pnpm format        # Format code
 pnpm format:check  # Check code formatting
+pnpm lint          # Run ESLint
+pnpm check         # format:check + lint + production build
 ```
 
 ## Project Structure
@@ -113,6 +118,7 @@ pnpm format:check  # Check code formatting
 ├── src/                    # Frontend source code
 │   ├── components/         # React components
 │   │   └── ui/            # shadcn/ui components
+│   ├── hooks/             # Shared React hooks
 │   ├── i18n/              # Internationalization
 │   │   ├── index.ts       # i18n configuration
 │   │   └── locales/       # Translation files
@@ -124,11 +130,14 @@ pnpm format:check  # Check code formatting
 │   └── main.tsx           # Frontend entry and pathname-based page selector
 ├── src-tauri/             # Tauri/Rust backend
 │   ├── src/               # Rust source code
+│   │   └── plugins/       # Native plugins (system tray)
 │   └── tauri.conf.json    # Tauri configuration
 ├── docs/                  # Documentation
 │   ├── AUTO_UPDATE.md     # Auto update guide
 │   ├── I18N.md            # Internationalization guide
 │   └── GLOBAL_SHORTCUT.md # Global shortcut guide
+├── scripts/               # Build and release scripts
+│   └── release-version.mjs # Version bump and release helper
 ├── components.json        # shadcn/ui configuration
 └── package.json
 ```

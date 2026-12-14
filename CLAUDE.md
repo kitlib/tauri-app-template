@@ -22,9 +22,9 @@ Modern desktop application template built with Tauri v2 + React 19 + TypeScript 
 
 ### Prerequisites
 
-- Node.js >= 18
+- Node.js >= 20.19
 - pnpm >= 9
-- Rust >= 1.70
+- Rust >= 1.92
 
 ### Commands
 
@@ -103,11 +103,12 @@ UI rendering, interaction, and styling.
 
 ### Key Dependencies
 
-- react@19.1.0, react-dom@19.1.0
-- @tauri-apps/api@2, @tauri-apps/plugin-opener@2
-- tailwindcss@4.2.1, shadcn/ui components
-- lucide-react@0.577.0 (icons)
-- i18next, react-i18next (internationalization)
+- react@19.3.1, react-dom@19.3.1
+- @tauri-apps/api@2.13.0, @tauri-apps/plugin-opener@2.7.3
+- tailwindcss@4.3.5, shadcn/ui components
+- lucide-react@1.91.0 (icons)
+- i18next@27.2.12, react-i18next@18.0.3 (internationalization)
+- typescript@7.0.2 compiler, with `@typescript/typescript6` aliased as `typescript` so typescript-eslint runs on the TS 6.0 API
 
 ### Configuration
 

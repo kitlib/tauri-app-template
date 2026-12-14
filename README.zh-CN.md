@@ -4,9 +4,9 @@
 
 [English](./README.md) | 简体中文
 
-[![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?logo=tauri)](https://tauri.app/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Tauri](https://img.shields.io/badge/Tauri-2.13-24C8DB?logo=tauri)](https://tauri.app/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
 基于 Tauri v2 + React 19 + TypeScript + shadcn/ui 的桌面应用模板。
@@ -19,7 +19,7 @@
 
 ## 特点
 
-- ✨ **现代化技术栈** - Tauri v2 + React 19 + TypeScript + Vite
+- ✨ **现代化技术栈** - Tauri v2 + React 19 + TypeScript 7 + Vite 8
 - 🎨 **精美 UI 组件** - 集成 shadcn/ui 组件库和 Tailwind CSS v4
 - 🌓 **暗色模式支持** - 内置亮色/暗色主题切换
 - 🌍 **国际化支持** - 集成 i18next，支持中英文切换
@@ -28,25 +28,28 @@
 - 🔔 **系统托盘集成** - 支持托盘图标、菜单和窗口隐藏/显示
 - ⌨️ **全局快捷键** - 支持注册全局快捷键，应用未聚焦时也能响应
 - 🔄 **自动发布与更新** - 支持基于 `vX.Y.Z` 标签的 GitHub Actions 自动构建、Release 发布与自动更新
-- 📦 **开箱即用** - 预配置 Prettier、ESLint 和 TypeScript 严格模式
+- 📦 **开箱即用** - 预配置 Prettier 3、ESLint 10 和 TypeScript 严格模式
 - 🚀 **快速开发** - Vite HMR + Tauri 热重载
 
 ## 技术栈
 
-- **桌面框架**: [Tauri v2](https://tauri.app/)
-- **前端框架**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **构建工具**: [Vite](https://vite.dev/)
-- **UI 组件**: [shadcn/ui](https://ui.shadcn.com/)
+- **桌面框架**: [Tauri v2](https://tauri.app/)（Rust）
+- **前端框架**: [React 19](https://react.dev/) + [TypeScript 7](https://www.typescriptlang.org/)
+- **构建工具**: [Vite 8](https://vite.dev/)
+- **UI 组件**: [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/)
 - **样式方案**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **代码格式化**: [Prettier](https://prettier.io/)
+- **国际化**: [i18next](https://www.i18next.com/)
+- **代码质量**: [ESLint 10](https://eslint.org/) + [Prettier 3](https://prettier.io/)
+
+> **关于 TypeScript 7：** TypeScript 7 不再提供 typescript-eslint 所使用的 JS API。本项目采用官方推荐的并存方案：`@typescript/native` 提供构建时使用的 TS 7 `tsc`，`typescript` 则指向 `@typescript/typescript6`，确保在 typescript-eslint 支持 TS 7 之前 ESLint 仍可正常工作。
 
 ## 开始使用
 
 ### 环境要求
 
-- Node.js >= 18
+- Node.js >= 20.19
 - pnpm >= 9
-- Rust >= 1.70
+- Rust >= 1.92
 
 ### 安装依赖
 
@@ -99,11 +102,13 @@ pnpm dlx shadcn@latest add input
 pnpm dlx shadcn@latest add dialog
 ```
 
-## 代码格式化
+## 代码质量
 
 ```bash
 pnpm format        # 格式化代码
 pnpm format:check  # 检查代码格式
+pnpm lint          # 运行 ESLint
+pnpm check         # format:check + lint + 生产构建
 ```
 
 ## 项目结构
@@ -113,6 +118,7 @@ pnpm format:check  # 检查代码格式
 ├── src/                    # 前端源码
 │   ├── components/         # React 组件
 │   │   └── ui/            # shadcn/ui 组件
+│   ├── hooks/             # 共享 React Hooks
 │   ├── i18n/              # 国际化
 │   │   ├── index.ts       # i18n 配置
 │   │   └── locales/       # 翻译文件
@@ -124,11 +130,14 @@ pnpm format:check  # 检查代码格式
 │   └── main.tsx           # 前端入口和基于 pathname 的页面选择器
 ├── src-tauri/             # Tauri/Rust 后端
 │   ├── src/               # Rust 源码
+│   │   └── plugins/       # 原生插件（系统托盘）
 │   └── tauri.conf.json    # Tauri 配置
 ├── docs/                  # 文档
 │   ├── AUTO_UPDATE.zh-CN.md # 自动更新指南
 │   ├── I18N.zh-CN.md      # 国际化指南
 │   └── GLOBAL_SHORTCUT.zh-CN.md # 全局快捷键指南
+├── scripts/               # 构建与发布脚本
+│   └── release-version.mjs # 版本更新与发布辅助脚本
 ├── components.json        # shadcn/ui 配置
 └── package.json
 ```
